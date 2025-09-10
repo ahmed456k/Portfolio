@@ -1,0 +1,7 @@
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f7f7;color:#222}
+.container{max-width:900px;margin:40px auto;padding:20px;background:#fff;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+input{padding:8px;margin:6px;border:1px solid #ccc;border-radius:4px}
+button{padding:8px 12px;margin:6px;border-radius:4px;border:0;background:#2563eb;color:#fff}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+.msg{color:#b91c1c;margin-top:10px}

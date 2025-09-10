@@ -1,0 +1,5 @@
+{
+    "CodeGPT.apiKey": "Anthropic",
+    "claudeCodeChat.permissions.yoloMode": false,
+    "liveServer.settings.port": 5504
+}

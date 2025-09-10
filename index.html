@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Ahmed's Data & Analytics Portfolio</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- Testimonial card border colors (light: blue, dark: gold) -->
+  <style>
+    :root {
+      --testimonial-card-border: #065cc2; /* blue for light mode */
+    }
+    .dark-theme {
+      --testimonial-card-border: #ffd700; /* gold for dark mode */
+    }
+
+    /* Border around each testimonial card */
+    #testimonials .testimonial-card {
+      border: 2px solid var(--testimonial-card-border);
+      border-radius: 12px;
+      padding: 18px;
+      transition: border-color .18s ease, box-shadow .18s ease;
+      background: transparent; /* keep existing background behavior */
+    }
+
+    /* Slight emphasis for active slide (optional visual) */
+    #testimonials .testimonial-card.active {
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    /* Ensure swiper slides center their card content */
+    .testimonials-main-slider .swiper-slide {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Constrain testimonial card width so centered look is consistent */
+    .testimonials-main-slider .testimonial-card {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* Ensure testimonial text is fully visible on tablets */
+    @media (min-width: 768px) and (max-width: 1024px) {
+      .testimonials-main-slider { overflow: visible; }
+      .testimonials-main-slider .swiper-wrapper { align-items: stretch; }
+      .testimonials-main-slider .swiper-slide { height: auto !important; }
+      #testimonials .testimonial-card { height: auto !important; overflow: visible; }
+    }
+    /* General safety overrides */
+    .testimonials-main-slider .swiper-slide { height: auto; }
+    #testimonials .testimonial-card { height: auto; overflow: visible; }
+
+    /* Fix text visibility between 811px and 990px widths */
+    @media (min-width: 811px) and (max-width: 990px) {
+      .testimonials-main-slider { overflow: visible; }
+      .testimonials-main-slider .swiper-slide { height: auto !important; }
+      #testimonials .testimonial-card { height: auto !important; overflow: visible; }
+      #testimonials .testimonial-card.faded { opacity: 1 !important; filter: none !important; }
+      #testimonials .testimonial-card p { opacity: 1 !important; }
+    }
+  </style>
+</head>
+
+<body class="index-page dark-theme">
+
+  <!-- Header -->
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="container-fluid position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.html" class="logo d-flex align-items-center" style="text-decoration:none; margin-left:32px;">
+      <span id="header-logo-name" style="font-family:'Quicksand',sans-serif; font-weight:800; font-size:2.2rem; letter-spacing:1px; line-height:1;">
+        Ahmed
+      </span>
+    </a>
+
+    <nav class="navbar navbar-expand-lg navbar-light w-100 justify-content-between">
+      <div class="collapse navbar-collapse justify-content-center" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 d-flex align-items-center" style="gap:2.5rem;">
+          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <button id="theme-switch" class="btn btn-link ms-lg-3 ms-0 mt-3 mt-lg-0 d-none d-lg-inline-block" style="font-size:1.7rem; color:#065cc2;" aria-label="Toggle theme">
+          <i id="theme-icon" class="bi bi-moon"></i>
+        </button>
+      </div>
+      <div class="d-flex align-items-center d-lg-none ms-auto" style="gap:.25rem;">
+        <button id="theme-switch-mobile" class="btn btn-link p-0" style="font-size:1.7rem; color:#065cc2;" aria-label="Toggle theme">
+          <i id="theme-icon-mobile" class="bi bi-moon"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- End Header -->
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section pt-5" style="scroll-margin-top:90px;">
+      <div class="container">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 hero-content" data-aos="fade-right" data-aos-delay="100">
+            <div class="content-wrapper">
+              <h1 class="hero-title" style="font-size:2.5rem; font-weight:700;">
+                Hi, I am<br>
+                <span id="animated-name" class="animated-name"></span><br>
+                <span style="font-size:1.5rem; font-weight:400; color:#065cc2;">Data Analyst</span>
+              </h1>
+
+              <div class="hero-actions" data-aos="fade-up" data-aos-delay="300">
+                <a href="#work" class="btn btn-primary">View My Work</a>
+                <button type="button" class="btn btn-outline" data-bs-toggle="modal" data-bs-target="#resumeModal">View Resume</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 hero-image" data-aos="fade-left" data-aos-delay="200">
+            <div class="d-flex justify-content-center align-items-center">
+              <!-- Glow avatar: orange ring + scale on hover -->
+              <div class="glow-avatar">
+                <img src="assets/img/portfolio/ahmed_hamdto.png" alt="Ahmed Hamdto" class="hero-main-image">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section pt-5" style="scroll-margin-top:90px;">
+
+      <div class="container section-title">
+        <h2>About</h2>
+        <p>Who I am and how I can help through data and analytics</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- About Cards Grid -->
+
+
+        <!-- My Story Section -->
+        <div class="my-story-section" data-aos="fade-up" data-aos-delay="600">
+          <h3>My Story</h3>
+          <div class="story-content">
+            <p>I am a Data Analyst dedicated to transforming complex data into strategic business solutions. Leveraging advanced tools like Excel, Google Sheets, Power BI, Tableau, SQL, Python, and R, I empower businesses to make data-driven decisions that fuel growth and efficiency. I have a strong passion for finding information, even the most challenging data, through advanced searching techniques. My analytical mindset ensures that I turn data into actionable insights that solve real business challenges and drive measurable results.</p>
+          </div>
+        </div>
+
+        <!-- My Learning & Growth Spaces Section -->
+        <div class="learning-growth-section" data-aos="fade-up" data-aos-delay="700">
+          <h3>My Learning & Growth Spaces</h3>
+          <div class="learning-growth-container">
+            <div class="learning-growth-cards">
+              <div class="learning-card" data-aos="fade-up" data-aos-delay="800">
+                <div class="platform-logo">
+                  <a href="https://www.linkedin.com/in/ahmed-hamdto?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer">
+                    <img src="/assets/img/portfolio/LinkedIn.png" alt="LinkedIn" class="platform-image">
+                  </a>
+                </div>
+                <h2>LinkedIn</h2>
+              </div>
+
+              <div class="learning-card" data-aos="fade-up" data-aos-delay="900">
+                <div class="platform-logo">
+                  <a href="https://github.com/ahmedhamdto" target="_blank" rel="noopener noreferrer">
+                    <img src="/assets/img/portfolio/image_processing20210629-14744-1v3rphj.png" alt="GitHub" class="platform-image">
+                  </a>
+                </div>
+                <h2>GitHub</h2>
+              </div>
+
+              <div class="learning-card" data-aos="fade-up" data-aos-delay="1000">
+                <div class="platform-logo">
+                  <a href="https://www.coursera.org/account-profile" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/portfolio/coursera.png" alt="Coursera" class="platform-image">
+                  </a>
+                </div>
+                <h2>Coursera</h2>
+              </div>
+
+              <div class="learning-card" data-aos="fade-up" data-aos-delay="1100">
+                <div class="platform-logo">
+                  <a href="https://www.datacamp.com/portfolio/ahmedhamdtoali500" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/portfolio/Datacamp.png" alt="DataCamp" class="platform-image">
+                  </a>
+                </div>
+                <h2>DataCamp</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+      </div>
+
+    </section><!-- /About Section -->
+
+    <!-- Experience Section -->
+    <section id="experience" class="resume section pt-5" style="scroll-margin-top:90px;">
+
+      <div class="container section-title">
+        <h2 class="experience-section-title">Experience</h2>
+        <p class="experience-section-desc">Roles and responsibilities demonstrating impact and growth</p>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="timeline timeline-centered">
+          <!-- New Timeline Item (Right - courses completed) -->
+          <div class="timeline-item right" data-aos="fade-left" data-aos-delay="150">
+            <div class="timeline-card custom-timeline-card experience-timeline-card">
+              <div class="timeline-title custom-timeline-title">Courses Completed</div>
+              <div class="timeline-date custom-timeline-date"><i class="bi bi-calendar custom-calendar-icon"></i> Ongoing</div>
+              <div class="timeline-desc">Completed 48+ professional courses in data analytics,Excel, BI, SQL and Python , with 600+ hours of structured learning and hands-on project work through platforms such as Coursera and DataCamp.</div>
+            </div>
+          </div>
+          <!-- Timeline Item 1 (Left) -->
+          <div class="timeline-item left" data-aos="fade-right" data-aos-delay="200">
+            <div class="timeline-card custom-timeline-card experience-timeline-card" style="text-align:left;">
+              <div class="timeline-title custom-timeline-title">Power BI Intern | DEPI</div>
+              <div class="timeline-date custom-timeline-date"><i class="bi bi-calendar custom-calendar-icon"></i> Jun 2025 – Dec 2025</div>
+              <div class="timeline-desc">Built dashboards, collected, cleaned, and analyzed data using Power BI, SQL, and Azure, identified trends, ensured data quality, and supported data-driven decisions.</div>
+            </div>
+          </div>
+          <!-- Timeline Item 2 (Right) -->
+          <div class="timeline-item right" data-aos="fade-left" data-aos-delay="300">
+            <div class="timeline-card custom-timeline-card experience-timeline-card">
+              <div class="timeline-title custom-timeline-title">Technical Analyst | Tiba M Group</div>
+              <div class="timeline-date custom-timeline-date"><i class="bi bi-calendar custom-calendar-icon"></i> Jun 2025 – Aug 2025</div>
+              <div class="timeline-desc">Provided technical support, troubleshot hardware and software issues, analyzed recurring problems, collected and interpreted system data, and recommended improvements to optimize IT performance.</div>
+            </div>
+          </div>
+          <!-- ...existing code for more experience items... -->
+        </div>
+      </div>
+    </section><!-- /Resume Section -->
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section pt-5" style="scroll-margin-top:90px;">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Skills</h2>
+        <p>Core tools and technologies I use to analyze data and deliver insights</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Skills Grid -->
+        <div class="skills-tech-grid">
+          <!-- First Row - 5 Cards -->
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="tech-icon google-sheets-icon">
+              <img src="assets/img/portfolio/2993659_brand_brands_google_logo_logos_icon.png" alt="Google Sheets" />
+            </div>
+            <h4>Google Sheets</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="tech-icon excel-icon">
+              <img src="assets/img/portfolio/6296676_excel_microsoft_office_office365_icon.png" alt="Excel" />
+            </div>
+            <h4>Excel</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="tech-icon powerbi-icon">
+              <img src="assets/img/portfolio/power-bi-logo-freelogovectors.net_.png" alt="Power BI" />
+            </div>
+            <h4>Power BI</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="tech-icon tableau-icon">
+              <img src="assets/img/portfolio/Tablue.png" alt="Tableau" />
+            </div>
+            <h4>Tableau</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="tech-icon sql-icon">
+              <img src="assets/img/portfolio/microsoft-sql-logo-clipart-8.jpg" alt="SQL" />
+            </div>
+            <h4>SQL</h4>
+          </div>
+
+          <!-- Second Row - 5 Cards -->
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="450">
+            <div class="tech-icon python-icon">
+              <img src="assets/img/portfolio/4518857_python_icon.png" alt="Python" />
+            </div>
+            <h4>Python</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="tech-icon r-icon">
+              <img src="assets/img/portfolio/R.png" alt="R" />
+            </div>
+            <h4>R</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="550">
+            <div class="tech-icon statistics-icon">
+              <img src="assets/img/portfolio/Statistics (1).png" alt="Statistics" />
+            </div>
+            <h4>Statistics</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="600">
+            <div class="tech-icon spark-icon">
+              <img src="assets/img/portfolio/spark.png" alt="Spark" />
+            </div>
+            <h4>Spark</h4>
+          </div>
+
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="650">
+            <div class="tech-icon azure-icon">
+              <img src="assets/img/portfolio/Azure-Logo-PNG-Clipart.png" alt="Azure Cloud" />
+            </div>
+            <h4>Azure Cloud</h4>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Skills Section -->
+
+    <!-- Work Section -->
+    <section id="work" class="work section pt-5" style="scroll-margin-top:90px;">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Work</h2>
+        <p>Selected projects highlighting analysis, dashboards, and business impact</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="work-grid">
+
+          <!-- Project 1: Financial Dashboard -->
+          <div class="work-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-image">
+              <img src="/assets/img/profile/hr analytics  project/1 hr analytics.jpg" alt="HR Analytics in Power BI - Overview" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="View Image">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <a href="portfolio-details.html" class="icon-btn link-btn project-link" title="View Project">
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">HR Analytics in Power BI</h3>
+              <p class="card-description">HR analytics dashboards in Power BI covering Overview, Demographics, Performance Tracker, and Attrition insights.</p>
+            </div>
+          </div>
+
+          <!-- Project 2: E-commerce Platform -->
+          <div class="work-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-image">
+              <img src="/assets/img/profile/customer churn project/6.jpg" alt="Customer Churn Analysis" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="View Image">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                  <a href="portfolio-churn.html" class="icon-btn link-btn project-link" title="View Project - Analyzing Customer Churn in Power BI">
+                    <i class="bi bi-arrow-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Analyzing Customer Churn in Power BI</h3>
+              <p class="card-description">Power BI dashboards analyzing customer churn drivers, contract types, charges, geography, and behavior with interactive visuals.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Work Section -->
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications section pt-5" style="scroll-margin-top:90px;">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Certifications</h2>
+        <p>Professional certifications and achievements in data analysis and business strategy</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="certifications-grid">
+
+          <!-- Card 1: Google Data Analytics -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-image">
+              <img src="assets/files/Google Data Analytics.jpg" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/account/accomplishments/specialization/QDK9TQK9EFE9" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Google Data Analytics</h3>
+            </div>
+          </div>
+
+          <!-- Card 2: Foundations: Data, Data, Everywhere -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-image">
+              <img src="assets/files/Foundations Data Data Everywhere.jpg" alt="Financial Restructuring" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/foundations-data?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Foundations: Data, Data, Everywhere</h3>
+            </div>
+          </div>
+
+          <!-- Card 3: Ask Questions to Make Data-Driven Decisions -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="card-image">
+              <img src="assets/files/Ask Questions to Make Data-Driven Decisions.jpg" alt="Supply Chain Optimization" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/ask-questions-make-decisions?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Ask Questions to Make Data-Driven Decisions</h3>
+            </div>
+          </div>
+
+          <!-- Card 4:Prepare Data for Exploration -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="500">
+            <div class="card-image">
+              <img src="assets/files/Prepare Data for Exploration.jpg" alt="Digital Marketing Analytics" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/data-preparation?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Prepare Data for Exploration</h3>
+            </div>
+          </div>
+
+          <!-- Card 5: Process Data from Dirty to Clean -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="600">
+            <div class="card-image">
+              <img src="assets/files/Process Data from Dirty to Clean.jpg" alt="Project Management Professional" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/process-data?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Process Data from Dirty to Clean</h3>
+            </div>
+          </div>
+
+          <!-- Card 6:Analyze Data to Answer Questions -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="700">
+            <div class="card-image">
+              <img src="assets/files/Analyze Data to Answer Questions.jpg" alt="Data Science Fundamentals" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/analyze-data?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Analyze Data to Answer Questions</h3>
+            </div>
+          </div>
+
+          <!-- Card 7: Share Data Through the Art of Visualization -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="800">
+            <div class="card-image">
+              <img src="assets/files/Share Data Through the Art of Visualization.jpg" alt="Cloud Computing Architecture" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/visualize-data?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Share Data Through the Art of Visualization</h3>
+            </div>
+          </div>
+
+          <!-- Card 8: Data Analysis with R Programming -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="900">
+            <div class="card-image">
+              <img src="assets/files/Data Analysis with R Programming.jpg" alt="Cybersecurity Fundamentals" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/data-analysis-r?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Data Analysis with R Programming</h3>
+            </div>
+          </div>
+
+          <!-- Card 9: Google Data Analytics Capstone: Complete a Case Study -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="1000">
+            <div class="card-image">
+              <img src="/assets/files/Google Data Analytics Capstone Complete a Case Study.jpg" alt="Business Intelligence & Reporting" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.coursera.org/learn/google-data-analytics-capstone?specialization=google-data-analytics" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Google Data Analytics Capstone: Complete a Case Study</h3>
+            </div>
+          </div>
+
+          <!-- Card 10: Data Analysis with Excel Power Tools -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="1100">
+            <div class="card-image">
+              <img src="assets/files/Data Analysis With Excel Power Tools.jpg" alt="Data Analysis with Excel Power Tools" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/d674d9df92249c645a111fbd870fb4e7ef2d1966" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Data Analysis with Excel Power Tools</h3>
+            </div>
+          </div>
+
+          <!-- Card 11: Microsoft Azure Fundamentals (AZ-900) -->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="1200">
+            <div class="card-image">
+              <img src="assets/files/Microsoft azure AZ900.jpg" alt="Microsoft Azure Fundamentals (AZ-900)" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/132ba217202c03ee0033a9ccc05f0a1a4191c1ca" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Microsoft Azure Fundamentals (AZ-900)</h3>
+            </div>
+          </div>
+
+          <!-- Card 12: Power BI Fundamentals-->
+          <div class="certification-card" data-aos="fade-up" data-aos-delay="1300">
+            <div class="card-image">
+              <img src="/assets/files/Power Bi Fundamentels.jpg" alt="Power BI Fundamentals" />
+              <div class="image-overlay">
+                <div class="overlay-icons">
+                  <button class="icon-btn zoom-btn" onclick="openImageModal(this)" title="Zoom Image">
+                    <i class="bi bi-zoom-in"></i>
+                  </button>
+                  <a href="https://www.datacamp.com/completed/statement-of-accomplishment/track/677fbccacdc41feb185d25ce654b537a1661ede4" class="icon-btn link-btn" title="View Course" target="_blank">
+                    <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3 class="card-title">Power BI Fundamentals</h3>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Certifications Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section pt-5" style="scroll-margin-top:90px;">
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Testimonials</h2>
+        <p>What clients and collaborators say about working with me</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="testimonials-main-slider swiper">
+          <div class="swiper-wrapper">
+            <!-- Initial testimonials as slides -->
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="stars mb-3">
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                </div>
+                <p class="fst-italic mb-4">I worked with Ahmed on a complex data analysis project, and I was impressed by his accuracy and responsiveness. He was able to present the results in a clear and easy-to-understand way, which really helped us make important data-driven decisions.</p>
+                <div class="d-flex flex-column align-items-center">
+                  <img src="assets/img/person/person-m-4.webp" alt="James Lee" class="img-fluid rounded-circle mb-2" style="width:70px; height:70px; object-fit:cover; border:3px solid #ffd700;">
+                  <div>
+                    <h3 class="mb-0" style="font-weight:700;">James Lee</h3>
+                    <h4 class="mb-0" style="font-weight:400; font-size:1.1rem;">Business Analyst</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="stars mb-3">
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                </div>
+                <p class="fst-italic mb-4">Ahmed is extremely professional in handling databases and various analysis tools. He has a keen ability to uncover hidden patterns and provide actionable recommendations. I highly recommend him to anyone looking for precise and expert data analysis.</p>
+                <div class="d-flex flex-column align-items-center">
+                  <img src="assets/img/person/person-m-2.webp" alt="Saul Goodman" class="img-fluid rounded-circle mb-2" style="width:70px; height:70px; object-fit:cover; border:3px solid #ffd700;">
+                  <div>
+                    <h3 class="mb-0" style="font-weight:700;">Saul Goodman</h3>
+                    <h4 class="mb-0" style="font-weight:400; font-size:1.1rem;">CEO &amp; Founder</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="stars mb-3">
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                  <i class="bi bi-star-fill" style="color:#ffd700;"></i>
+                </div>
+                <p class="fst-italic mb-4">Our project needed someone who could understand the data well and turn it into valuable reports. Ahmed did the job flawlessly, always met deadlines, and delivered results that were accurate and highly useful.</p>
+                <div class="d-flex flex-column align-items-center">
+                  <img src="assets/img/person/person-f-3.webp" alt="Linda Smith" class="img-fluid rounded-circle mb-2" style="width:70px; height:70px; object-fit:cover; border:3px solid #ffd700;">
+                  <div>
+                    <h3 class="mb-0" style="font-weight:700;">Linda Smith</h3>
+                    <h4 class="mb-0" style="font-weight:400; font-size:1.1rem;">Marketing Lead</h4>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- User testimonials will be appended here by JS -->
+          </div>
+        </div>
+        <!-- Navigation Arrows Centered Below All Cards -->
+        <div class="swiper-nav-wrapper d-flex justify-content-center align-items-center mt-4 mb-2">
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+        </div>
+      </div>
+    </section><!-- /Testimonials Section -->
+
+    <!-- Review Form Section -->
+    <section id="review-form" class="review-form section pt-5" style="scroll-margin-top:90px;">
+      <div class="container section-title">
+        <h2>Leave a Review</h2>
+        <p>Share your experience working with me</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="review-form-card" data-aos="fade-up" data-aos-delay="200">
+              <form class="review-form-content" action="#" method="post">
+
+                <!-- Star Rating -->
+                <div class="rating-section mb-4">
+                  <label class="form-label">Rate your experience:</label>
+                  <div class="star-rating">
+                    <input type="radio" id="star5" name="rating" value="5">
+                    <label for="star5" class="star">
+                      <i class="bi bi-star-fill"></i>
+                    </label>
+                    <input type="radio" id="star4" name="rating" value="4">
+                    <label for="star4" class="star">
+                      <i class="bi bi-star-fill"></i>
+                    </label>
+                    <input type="radio" id="star3" name="rating" value="3">
+                    <label for="star3" class="star">
+                      <i class="bi bi-star-fill"></i>
+                    </label>
+                    <input type="radio" id="star2" name="rating" value="2">
+                    <label for="star2" class="star">
+                      <i class="bi bi-star-fill"></i>
+                    </label>
+                    <input type="radio" id="star1" name="rating" value="1">
+                    <label for="star1" class="star">
+                      <i class="bi bi-star-fill"></i>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Form Fields -->
+                <div class="row gy-4">
+                  <div class="col-md-6">
+                    <label for="fullName" class="form-label">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Enter your full name" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="position" class="form-label">Position</label>
+                    <input type="text" id="position" name="position" class="form-control" placeholder="Your job title or position" required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="review" class="form-label">Your Review</label>
+                    <textarea id="review" name="review" class="form-control" rows="5" placeholder="Share your experience working with me..." required></textarea>
+                  </div>
+
+                  <div class="col-12 text-center">
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Review Form Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section light-background pt-5" style="scroll-margin-top:90px;">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>Contact</h2>
+        <p>Ways to reach me for collaborations, opportunities, or questions</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Two-column layout: left info, right form -->
+        <div class="row g-4 g-lg-5" data-aos="fade-up" data-aos-delay="150">
+          <!-- Left: Contact Info -->
+          <div class="col-lg-5">
+            <div class="contact-info-modern card-shadow p-4 h-100 d-flex flex-column justify-content-center">
+              <h3 class="contact-title mb-3">Contact Info</h3>
+              <p class="contact-desc mb-4">Feel free to reach out for collaborations, opportunities, or questions.</p>
+              <div class="contact-info-block mb-4 d-flex align-items-start">
+                <div class="contact-icon flex-shrink-0"><i class="bi bi-geo-alt"></i></div>
+                <div class="ms-3">
+                  <div class="contact-label">Our Location</div>
+                  <div class="contact-value">Cairo, Egypt (Open to remote/hybrid work)</div>
+                </div>
+              </div>
+              <div class="contact-info-block mb-4 d-flex align-items-start">
+                <div class="contact-icon flex-shrink-0"><i class="bi bi-telephone"></i></div>
+                <div class="ms-3">
+                  <div class="contact-label">Phone Number</div>
+                  <div class="contact-value"><a href="tel:+201119023509">+20 111 902 3509</a></div>
+                </div>
+              </div>
+              <div class="contact-info-block mb-4 d-flex align-items-start">
+                <div class="contact-icon flex-shrink-0"><i class="bi bi-envelope"></i></div>
+                <div class="ms-3">
+                  <div class="contact-label">Email Address</div>
+                  <div class="contact-value"><a href="mailto:ahmedhamdto.j@gmail.com">ahmedhamdto.j@gmail.com</a></div>
+                </div>
+              </div>
+              <div class="contact-info-block d-flex align-items-start">
+                <div class="contact-icon flex-shrink-0"><i class="bi bi-linkedin"></i></div>
+                <div class="ms-3">
+                  <div class="contact-label">LinkedIn</div>
+                  <div class="contact-value"><a href="https://www.linkedin.com/in/ahmed-hamdto" target="_blank" rel="noopener noreferrer">linkedin.com/in/ahmed-hamdto</a></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+         <!-- Right: Contact Form -->
+<div class="col-lg-7">
+  <div class="contact-form" data-aos="fade-up" data-aos-delay="300">
+    <h3>Get In Touch</h3>
+    <p>Feel free to reach out — I’ll get back to you as soon as I can.</p>
+    <form id="contact-form" class="contact-form-emailjs">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+        </div>
+        <div class="col-md-6">
+          <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+        </div>
+        <div class="col-12">
+          <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+        </div>
+        <div class="col-12">
+          <textarea name="message" class="form-control" rows="6" placeholder="Message" required></textarea>
+        </div>
+        <div class="col-12 text-center">
+          <div class="error-message" style="display:none;"></div>
+          <div class="sent-message" style="display:none; background:#d4edda; color:#155724; border:1px solid #c3e6cb; border-radius:6px; padding:12px; margin-bottom:10px;">Your message has been sent. Thank you!</div>
+          <button type="submit" class="btn">Send Message</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6 text-start">
+          <div class="copyright">
+            <p>©2025 Ahmed hamdto,All Rights Reserved</p>
+          </div>
+        </div>
+        <div class="col-md-6 text-end">
+          <div class="social-links d-flex justify-content-end" style="gap:12px;">
+            <a href="https://wa.me/201119023509" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a href="https://www.linkedin.com/in/ahmed-hamdto?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="https://t.me/contact/1755410795:AI8xc_YoXGVaT-SG" title="Telegram"><i class="bi bi-telegram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Image Modal -->
+  <div id="imageModal" class="image-modal" onclick="closeImageModal()">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeImageModal()">&times;</span>
+      <img id="modalImage" src="" alt="Zoomed Image">
+    </div>
+  </div>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <!-- API base auto-config: uses localhost in dev unless overridden -->
+  <script>window.API_BASE = window.API_BASE || (location.hostname === 'localhost' ? 'http://localhost:3001' : (window.location.origin || ''));</script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <!-- EmailJS SDK to enable contact form submission -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+
+  <!-- Add theme switch script before </body> -->
+  <!-- Resume Modal -->
+<div class="modal fade" id="resumeModal" tabindex="-1" aria-labelledby="resumeModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content" style="background:#222a3a;">
+      <div class="modal-header justify-content-center" style="border-bottom:1px solid #444;">
+        <h5 class="modal-title w-100 text-center" id="resumeModalLabel" style="color:#65aaff; font-weight:700; font-size:1.7rem;">
+          Ahmed Hamdto - Resume
+        </h5>
+      </div>
+  <!-- Removed print and download buttons as requested -->
+      <button type="button" class="btn-close position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Close" style="filter:invert(1);"></button>
+      <div class="modal-body" style="padding:0;">
+        <iframe id="resumeIframe" src="assets/files/Ahmed Hamdto Resume.pdf" width="100%" height="700px" style="border:none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Merge all custom JS into one script -->
+<script>
+// Theme Switcher
+const themeSwitch = document.getElementById('theme-switch');
+const themeIcon = document.getElementById('theme-icon');
+const themeSwitchMobile = document.getElementById('theme-switch-mobile');
+const themeIconMobile = document.getElementById('theme-icon-mobile');
+const headerLogoName = document.getElementById('header-logo-name');
+const savedTheme = localStorage.getItem('theme');
+function setHeaderLogoColor(isDark) {
+  if (headerLogoName) {
+    headerLogoName.style.color = isDark ? '#ffd700' : '#065cc2';
+  }
+  [themeIcon, themeIconMobile].forEach(function(icon){
+    if (!icon) return;
+    if (isDark) {
+      icon.classList.remove('bi-moon');
+      icon.classList.add('bi-sun');
+    } else {
+      icon.classList.remove('bi-sun');
+      icon.classList.add('bi-moon');
+    }
+  });
+}
+if (savedTheme === 'light') {
+  document.body.classList.remove('dark-theme');
+  setHeaderLogoColor(false);
+} else {
+  document.body.classList.add('dark-theme');
+  setHeaderLogoColor(true);
+}
+function bindThemeToggle(btn){
+  if (!btn) return;
+  btn.addEventListener('click', function() {
+    document.body.classList.toggle('dark-theme');
+    const isDark = document.body.classList.contains('dark-theme');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    setHeaderLogoColor(isDark);
+  });
+}
+bindThemeToggle(themeSwitch);
+bindThemeToggle(themeSwitchMobile);
+document.addEventListener('DOMContentLoaded', function() {
+  const projectLinks = document.querySelectorAll('.project-link');
+  projectLinks.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const isDarkTheme = document.body.classList.contains('dark-theme');
+      const url = this.href + (isDarkTheme ? '?theme=dark' : '');
+      window.location.href = url;
+    });
+  });
+});
+
+// Typewriter effect for name
+const nameEl = document.getElementById('animated-name');
+const nameText = "Ahmed Hamdto";
+let idx = 0, erase = false;
+function animateName() {
+  if (!erase && idx <= nameText.length) {
+    nameEl.textContent = nameText.slice(0, idx);
+    idx++;
+    if (idx > nameText.length) setTimeout(() => erase = true, 1200);
+  } else if (erase && idx >= 0) {
+    nameEl.textContent = nameText.slice(0, idx);
+    idx--;
+    if (idx < 0) setTimeout(() => { erase = false; idx = 0; }, 600);
+  }
+  setTimeout(animateName, erase ? 60 : 120);
+}
+animateName();
+
+
+// Print Resume (guard button presence)
+var printBtn = document.getElementById('printResumeBtn');
+if (printBtn) {
+  printBtn.addEventListener('click', function() {
+    const iframe = document.getElementById('resumeIframe');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.focus();
+      iframe.contentWindow.print();
+    } else {
+      alert('Unable to print. Please try downloading the resume.');
+    }
+  });
+}
+
+// EmailJS init (only once, with provided public key)
+(function(){
+  if (window.emailjs && typeof emailjs.init === 'function') {
+    try { emailjs.init('uQe4fZW21SWx-dZJZ'); } catch (e) {}
+  }
+})();
+
+// Handle contact form submit (EmailJS only, fallback removed, no redirect)
+document.addEventListener('DOMContentLoaded', function() {
+  var form = document.querySelector('.contact-form-emailjs');
+  if (!form) return;
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    var errorMsg = form.querySelector('.error-message');
+    var sentMsg = form.querySelector('.sent-message');
+    errorMsg.style.display = 'none';
+    sentMsg.style.display = 'none';
+
+    function showSuccess(){
+      sentMsg.style.display = 'block';
+      sentMsg.style.background = '#d4edda';
+      sentMsg.style.color = '#155724';
+      sentMsg.style.border = '1px solid #c3e6cb';
+      sentMsg.style.borderRadius = '6px';
+      sentMsg.style.padding = '12px';
+      sentMsg.style.marginBottom = '10px';
+      form.reset();
+    }
+    function showError(msg){
+      errorMsg.textContent = msg;
+      errorMsg.style.display = 'block';
+    }
+
+    // Use EmailJS with provided Service/Template/Public Key
+    if (window.emailjs && typeof emailjs.sendForm === 'function') {
+      emailjs.sendForm('service_5b7wkhf', 'template_px3lnhr', form)
+        .then(function(){ showSuccess(); })
+        .catch(function(err){
+          showError('Failed to send message. Please try again later.');
+        });
+    } else {
+      showError('Email service unavailable. Please try again later.');
+    }
+  });
+});
+
+// Swiper testimonials slider highlight (only if not already initialized by main.js)
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.testimonialSwiper) return;
+  var testimonialsSlider = new Swiper('.testimonials-main-slider', {
+    loop: true,
+    speed: 700,
+    autoHeight: true,
+    autoplay: {
+      delay: 3500,
+      disableOnInteraction: false
+    },
+    slidesPerView: 3,
+    centeredSlides: true,
+    spaceBetween: 30,
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    breakpoints: {
+      0: { slidesPerView: 1, centeredSlides: false },
+      768: { slidesPerView: 3, centeredSlides: true }
+    },
+    on: {
+      slideChangeTransitionEnd: function() {
+        document.querySelectorAll('.testimonial-card').forEach(function(card) {
+          card.classList.remove('active', 'faded');
+        });
+        var slides = testimonialsSlider.slides;
+        for (var i = 0; i < slides.length; i++) {
+          var card = slides[i].querySelector('.testimonial-card');
+          if (!card) continue;
+          if (slides[i].classList.contains('swiper-slide-active')) {
+            card.classList.add('active');
+          } else {
+            card.classList.add('faded');
+          }
+        }
+      }
+    }
+  });
+  setTimeout(function() {
+    testimonialsSlider.emit('slideChangeTransitionEnd');
+  }, 100);
+  
+  // Remove the last testimonial from localStorage and update display
+  setTimeout(function() {
+    if (typeof removeLastTestimonial === 'function') {
+      removeLastTestimonial();
+    }
+  }, 200);
+});
+
+// Image Modal
+function openImageModal(button) {
+  const card = button.closest('.certification-card');
+  const img = card.querySelector('.card-image img');
+  const modal = document.getElementById('imageModal');
+  const modalImg = document.getElementById('modalImage');
+  modal.style.display = 'block';
+  modalImg.src = img.src;
+  modalImg.alt = img.alt;
+  document.body.style.overflow = 'hidden';
+}
+function closeImageModal() {
+  const modal = document.getElementById('imageModal');
+  modal.style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeImageModal();
+  }
+});
+
+</script>
+
+</body>
+</html>
